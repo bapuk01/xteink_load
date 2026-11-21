@@ -42,3 +42,7 @@
 - `ReaderClient.kt`: HTTP-клиент к читалке (список файлов, загрузка multipart)
 - `SyncWorker.kt`, `SyncScheduler.kt`: фоновая проверка раз в 15 минут (WorkManager)
 - `Prefs.kt`: настройки и список отправленных книг
+
+## Конвертер в EPUB для Windows
+
+В папке [`epub_converter/`](epub_converter/) лежит отдельная программа с окном: превращает TXT, FB2, DOCX, ODT, HTML, Markdown, RTF и PDF в EPUB, чтобы получившиеся книги можно было отправить на читалку. Описание, сборка и тесты — в [`epub_converter/README.md`](epub_converter/README.md).
