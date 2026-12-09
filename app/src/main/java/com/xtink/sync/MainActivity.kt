@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
@@ -15,6 +16,8 @@ class MainActivity : ComponentActivity() {
     private lateinit var prefs: Prefs
     private lateinit var readerUrl: EditText
     private lateinit var remoteFolder: EditText
+    private lateinit var convertToEpub: CheckBox
+    private lateinit var keepImages: CheckBox
     private lateinit var folderLabel: TextView
     private lateinit var status: TextView
     private lateinit var syncButton: Button
@@ -42,8 +45,15 @@ class MainActivity : ComponentActivity() {
         status = findViewById(R.id.status)
         syncButton = findViewById(R.id.syncNow)
 
+        convertToEpub = findViewById(R.id.convertToEpub)
+        keepImages = findViewById(R.id.keepImages)
+
         readerUrl.setText(prefs.readerUrl)
         remoteFolder.setText(prefs.remoteFolder)
+        convertToEpub.isChecked = prefs.convertToEpub
+        keepImages.isChecked = prefs.keepImages
+        keepImages.isEnabled = convertToEpub.isChecked
+        convertToEpub.setOnCheckedChangeListener { _, checked -> keepImages.isEnabled = checked }
         status.text = prefs.lastStatus.ifBlank { getString(R.string.status_idle) }
         updateFolderLabel()
 
@@ -63,6 +73,8 @@ class MainActivity : ComponentActivity() {
         if (cleanUrl != readerUrl.text.toString()) readerUrl.setText(cleanUrl)
         prefs.readerUrl = cleanUrl
         prefs.remoteFolder = remoteFolder.text.toString()
+        prefs.convertToEpub = convertToEpub.isChecked
+        prefs.keepImages = keepImages.isChecked
     }
 
     private fun updateFolderLabel() {

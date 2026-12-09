@@ -49,6 +49,10 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+    }
 }
 
 dependencies {
@@ -56,4 +60,12 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.9.2")
     implementation("androidx.work:work-runtime-ktx:2.9.1")
     implementation("androidx.documentfile:documentfile:1.0.1")
+
+    // EPUB converter: lenient HTML/XML parsing (FB2, DOCX, ODT, HTML) and Markdown
+    implementation("org.jsoup:jsoup:1.17.2")
+    implementation("org.commonmark:commonmark:0.24.0")
+    implementation("org.commonmark:commonmark-ext-gfm-tables:0.24.0")
+    implementation("org.commonmark:commonmark-ext-footnotes:0.24.0")
+
+    testImplementation("junit:junit:4.13.2")
 }

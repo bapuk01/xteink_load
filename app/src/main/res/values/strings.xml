@@ -7,6 +7,9 @@
     <string name="btn_pick_folder">Выбрать папку с книгами</string>
     <string name="folder_none">Папка не выбрана</string>
     <string name="folder_selected">Папка: %s</string>
+    <string name="convert_to_epub">Конвертировать в EPUB перед отправкой</string>
+    <string name="convert_hint">Понимает TXT (любая кодировка), FB2 и FB2.ZIP, DOCX, ODT, RTF, HTML, Markdown и ZIP с одним документом. EPUB получается с главами и оглавлением. Если выключить, txt и md отправляются как есть, остальные форматы пропускаются.</string>
+    <string name="keep_images">Сохранять картинки в книгах (уменьшаются до 480×800)</string>
     <string name="btn_save">Сохранить настройки</string>
     <string name="btn_sync_now">Синхронизировать сейчас</string>
     <string name="status_idle">Ещё не синхронизировалось</string>

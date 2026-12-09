@@ -29,6 +29,16 @@ class Prefs(context: Context) {
         get() = sp.getStringSet(KEY_UPLOADED, emptySet()).orEmpty().toSet()
         set(value) = sp.edit { putStringSet(KEY_UPLOADED, HashSet(value)) }
 
+    /** Convert txt, fb2, docx, odt, rtf, html, md and zip to EPUB before sending. */
+    var convertToEpub: Boolean
+        get() = sp.getBoolean(KEY_CONVERT, true)
+        set(value) = sp.edit { putBoolean(KEY_CONVERT, value) }
+
+    /** Keep pictures (shrunk to the reader's screen) when converting. */
+    var keepImages: Boolean
+        get() = sp.getBoolean(KEY_IMAGES, true)
+        set(value) = sp.edit { putBoolean(KEY_IMAGES, value) }
+
     /** Human-readable result of the last sync, shown in the UI. */
     var lastStatus: String
         get() = sp.getString(KEY_LAST_STATUS, "").orEmpty()
@@ -41,5 +51,7 @@ class Prefs(context: Context) {
         private const val KEY_LOCAL_FOLDER = "local_folder"
         private const val KEY_UPLOADED = "uploaded"
         private const val KEY_LAST_STATUS = "last_status"
+        private const val KEY_CONVERT = "convert_to_epub"
+        private const val KEY_IMAGES = "keep_images"
     }
 }

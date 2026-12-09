@@ -47,6 +47,25 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp" />
 
+        <CheckBox
+            android:id="@+id/convertToEpub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/convert_to_epub" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/convert_hint"
+            android:textSize="12sp" />
+
+        <CheckBox
+            android:id="@+id/keepImages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/keep_images" />
+
         <Button
             android:id="@+id/saveSettings"
             android:layout_width="match_parent"
