@@ -120,7 +120,7 @@ object TextUtil {
     // ----------------------------------------------------------- paragraphs
 
     private const val SENTENCE_END = ".!?…»\"”):;"
-    private val DASH_START = Pattern.compile("^[—–-]\\s", Pattern.UNICODE_CHARACTER_CLASS)
+    private val DASH_START = Pattern.compile("^[—–-][\\s  -  ]")
 
     private fun percentile(sorted: List<Int>, q: Double): Int =
         sorted[minOf(sorted.size - 1, (q * (sorted.size - 1) + 0.5).toInt())]
@@ -202,19 +202,22 @@ object TextUtil {
         "перв|втор|трет|четв[её]рт|пят|шест|седьм|восьм|девят|десят|одиннадцат|двенадцат|" +
             "тринадцат|четырнадцат|пятнадцат|шестнадцат|семнадцат|восемнадцат|девятнадцат|двадцат|тридцат"
     private const val NUM_EN = "one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|first|second|third|fourth|fifth"
-    private const val NUMBER = "(?:\\d{1,4}|(?-i:[IVXLCDM]{1,8})|(?:$NUM_RU)\\w*|(?:$NUM_EN))"
+    private const val NUMBER = "(?:\\d{1,4}|(?-i:[IVXLCDM]{1,8})|(?:$NUM_RU)[\\p{L}\\p{N}_]*|(?:$NUM_EN))"
+    // Spelled out because Android's regex engine rejects UNICODE_CHARACTER_CLASS (and \s is not Unicode-aware on the JVM).
+    private const val WS_CHARS = "\\s\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000"
+    private const val WS = "[$WS_CHARS]"
     private const val KEYWORD = "(?:глава|часть|книга|раздел|том|chapter|part|book|section|volume)"
-    private const val CI = Pattern.CASE_INSENSITIVE or Pattern.UNICODE_CASE or Pattern.UNICODE_CHARACTER_CLASS
+    private const val CI = Pattern.CASE_INSENSITIVE or Pattern.UNICODE_CASE
 
     private val STRONG = Pattern.compile(
-        "^(?:$KEYWORD\\s+$NUMBER(?:[\\s.:–—)-].{0,80})?" +
+        "^(?:$KEYWORD$WS+$NUMBER(?:[$WS_CHARS.:–—)-].{0,80})?" +
             "|(?:пролог|эпилог|предисловие|введение|вступление|заключение|послесловие|от автора|" +
             "prologue|epilogue|preface|foreword|introduction|afterword|conclusion))\\.?$",
         CI,
     )
     private val WEAK = Pattern.compile("^(?:\\d{1,3}|[IVXLCDM]{1,8})[.)]?$")
-    private val BARE = Pattern.compile("^(?:$KEYWORD\\s+)?$NUMBER[.)]?$", CI)
-    private val SEPARATOR = Pattern.compile("^[\\s*•·~=_#-]{3,}$", Pattern.UNICODE_CHARACTER_CLASS)
+    private val BARE = Pattern.compile("^(?:$KEYWORD$WS+)?$NUMBER[.)]?$", CI)
+    private val SEPARATOR = Pattern.compile("^[$WS_CHARS*•·~=_#-]{3,}$")
 
     /** Indexes of paragraphs that look like chapter headings ('Глава 1', 'Пролог', ...). */
     fun findHeadings(paras: List<String>): Set<Int> {
